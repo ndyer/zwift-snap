@@ -50,14 +50,6 @@ Use the slot name printed by `snap interface serial-port` (snapd derives it from
 stick's USB model) in the **snap connect** command. The connection is remembered for the
 stick, but re-run the connect step after reinstalling the snap.
 
-Reaching `/dev/ttyUSB0` is only half the bridge: Zwift talks ANT+ through its own
-`ANT_DLL.dll`, which expects the Windows libusb-win32 USB API. The snap ships a
-`libusb0.dll` shim (ported from `zwift-bootstrap`, MIT/Apache-2.0) that implements
-that API over the stick's serial device and is copied next to the game at launch. It
-defaults to `/dev/serial/by-id/usb-Dynastream_Innovations_*`; for a stick it does not
-match, point it at the device explicitly via a launcher environment override:
-`ANT_PORT=/dev/ttyUSB0`.
-
 ## Troubleshooting
 
 The snap uses strict confinement. To debug confinement problems, install the local snap

@@ -27,12 +27,13 @@ process's Wayland windows.
 
 Zwift's ANT+ stack is `ANT_DLL.dll`, which is built against the libusb-win32 0.1
 API — an API Wine has no driver for. Instead of bridging USB at the kernel level,
-the snap ports `zwift-bootstrap`'s `libusb0.dll` shim, which implements just those
-`usb_*` symbols and forwards them to the stick's Linux serial device
-(`/dev/ttyUSB0`), and also hooks `CreateFileA/W` on the executable so nothing can
-open the stick twice (Wine's `mountmgr` also surfaces it as a COM port, and
-Zwift's serial probe opens every COM port it sees). See `shim/libusb0.c` for
-`ANT_PORT` (device selection) and the baud/parity the stick expects.
+the snap ports `zwift-bootstrap`'s `libusb0.dll` shim (MIT/Apache-2.0, like that
+project), which implements just those `usb_*` symbols and forwards them to the
+stick's Linux serial device (`/dev/ttyUSB0`), and also hooks `CreateFileA/W` on
+the executable so nothing can open the stick twice (Wine's `mountmgr` also
+surfaces it as a COM port, and Zwift's serial probe opens every COM port it
+sees). See `shim/libusb0.c` for `ANT_PORT` (device selection) and the
+baud/parity the stick expects.
 
 ## Cross-compilation and shipping
 
