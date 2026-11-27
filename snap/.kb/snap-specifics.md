@@ -130,7 +130,7 @@ path, put a logging `xdg-open` on the *host* and run
 The `wine` part builds the local checkout `/project/wine-src`
 (`source: /project/wine-src`, `source-type: local`), a clone of
 [ndyer/wine](https://github.com/ndyer/wine) (fork of wine-mirror/wine) on its
-`zwift-radios-rebased` branch. The clone is made for you: the `setup-project` hook of
+`zwift-snap` branch. The clone is made for you: the `setup-project` hook of
 the workshop SDK runs `fetch-wine.sh` at every launch and applied refresh (see
 `.workshop/.kb/workshop-usage.md`), shallow and single-branch, which is enough because
 `source-type: local` needs no git history to build. A hook-made clone has no tags, so
@@ -191,7 +191,7 @@ more. The game is a native 64-bit binary and needs neither.
 
 ## Bluetooth
 
-The `zwift-radios-rebased` wine branch implements the BLE
+The `zwift-snap` wine branch implements the BLE
 advertisement watcher (`adv_watcher_Start` in
 `dlls/windows.devices.bluetooth/advertisement.c`, LE-only discovery) and GATT on top
 of winebth. Upstream wine 11.21 stubs the watcher with `E_NOTIMPL`, so check this

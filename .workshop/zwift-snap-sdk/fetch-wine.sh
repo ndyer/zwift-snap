@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fetch the patched Wine source the snap's wine part builds from: github.com/ndyer/wine at
-# branch zwift-radios-rebased (Wine 11.21 with the winebth Bluetooth support rebased on
+# branch zwift-snap (Wine 11.21 with the winebth Bluetooth support rebased on
 # top). Called by the setup-project hook on every launch and after every applied refresh,
 # so a fresh checkout, a fresh workshop or a CI runner gets the tree snapcraft.yaml expects
 # at $ZWIFT_WINE_SRC without anyone having to clone it by hand.
@@ -15,7 +15,7 @@
 #
 # Overridable for a fork, a pinned tag, a full checkout or a scratch tree:
 #   ZWIFT_WINE_REPO    repository to clone    (default https://github.com/ndyer/wine.git)
-#   ZWIFT_WINE_REF     branch or tag to clone (default zwift-radios-rebased)
+#   ZWIFT_WINE_REF     branch or tag to clone (default zwift-snap)
 #   ZWIFT_WINE_DEPTH   clone depth, 0 for the full single-branch history (default 1)
 #   ZWIFT_WINE_SRC     where the wine part expects it (default /project/wine-src)
 #
@@ -23,7 +23,7 @@
 set -euo pipefail
 
 REPO="${ZWIFT_WINE_REPO:-https://github.com/ndyer/wine.git}"
-REF="${ZWIFT_WINE_REF:-zwift-radios-rebased}"
+REF="${ZWIFT_WINE_REF:-zwift-snap}"
 DEPTH="${ZWIFT_WINE_DEPTH:-1}"
 TARGET="${ZWIFT_WINE_SRC:-/project/wine-src}"
 

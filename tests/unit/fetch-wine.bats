@@ -12,7 +12,7 @@ setup() {
     UPSTREAM="${BATS_TEST_TMPDIR}/upstream"
     TARGET="${BATS_TEST_TMPDIR}/wine-src"
 
-    git init -q -b zwift-radios-rebased "${UPSTREAM}"
+    git init -q -b zwift-snap "${UPSTREAM}"
     git -C "${UPSTREAM}" config user.email test@example.com
     git -C "${UPSTREAM}" config user.name test
     # ./configure is what fetch-wine.sh uses to recognise a Wine checkout.
@@ -23,7 +23,7 @@ setup() {
 
     # file:// forces git's real transport, so --depth is honoured and no hardlinks leak.
     export ZWIFT_WINE_REPO="file://${UPSTREAM}"
-    export ZWIFT_WINE_REF=zwift-radios-rebased
+    export ZWIFT_WINE_REF=zwift-snap
     export ZWIFT_WINE_SRC="${TARGET}"
 }
 
@@ -34,7 +34,7 @@ setup() {
     assert_file_exists "${TARGET}/configure"
     assert_file_exists "${TARGET}/VERSION"
     assert_dir_exists "${TARGET}/.git"
-    assert_output --partial "cloned file://${UPSTREAM} at zwift-radios-rebased"
+    assert_output --partial "cloned file://${UPSTREAM} at zwift-snap"
 }
 
 @test "leaves an existing target untouched and needs no reachable upstream" {

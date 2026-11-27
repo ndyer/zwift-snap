@@ -12,7 +12,7 @@ IMPORTANT: Read the `.kb/agents.md` file.
 ## Bluetooth discovery vs. connect (wine fork)
 
 BlueZ drops LE connections while a discovery is running, so `winebth.c` in the
-`zwift-radios-rebased` wine branch stops LE discovery before it connects a device and starts
+`zwift-snap` wine branch stops LE discovery before it connects a device and starts
 it again once the connection is up. The state is per radio (`le_discovery_refs`,
 `discovery_paused`, guarded by `discovery_cs`) and driven by the `connecting` flags of the
 radio's devices, so a device destroyed mid-connect cannot leak a pause. Discovery is paused

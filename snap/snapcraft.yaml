@@ -150,7 +150,7 @@ parts:
     # Built from ndyer/wine, a fork of the official wine-mirror/wine GitHub
     # mirror of gitlab.winehq.org/wine/wine.
     #
-    # This uses the zwift-radios-rebased branch which contains BLE support
+    # This uses the zwift-snap branch which contains BLE support
     # (Bluetooth LE advertisement watcher, GATT operations, Windows.Devices.Radios)
     # rebased on top of wine-11.21.
     # Using local source for faster incremental builds.

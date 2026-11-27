@@ -18,7 +18,7 @@ into a wine prefix at runtime, straight from Zwift's CDN manifest
 (`ZwiftSetup.exe`) and patcher are never downloaded or run. Wine is built from source
 by the snap's `wine` part from the local checkout `/project/wine-src`, a clone of
 [ndyer/wine](https://github.com/ndyer/wine) (a fork of the official wine-mirror/wine
-GitHub mirror) on its `zwift-radios-rebased` branch: wine-11.21 plus BLE support —
+GitHub mirror) on its `zwift-snap` branch: wine-11.21 plus BLE support —
 cloned automatically by the workshop's `setup-project` hook, see
 `.workshop/.kb/workshop-usage.md`. New-style WoW64, no i386 host libs. Strict
 confinement, amd64 only, base `core26`.

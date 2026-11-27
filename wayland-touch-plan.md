@@ -6,7 +6,7 @@ Handle **basic single-touch input** in `dlls/winewayland.drv` (the driver the sn
 Wine build uses) so touch-only devices can drive Zwift. Gestures, swipes and pinch
 are explicitly out of scope.
 
-## Key findings (verified against wine-11.21 fork `zwift-radios-rebased`)
+## Key findings (verified against wine-11.21 fork `zwift-snap`)
 
 Wine has **no `WM_TOUCH` machinery**:
 
@@ -76,14 +76,14 @@ real cursor is the most reliable behaviour for it. (See "Alternatives" for the
 ## Status
 
 Implemented and committed on the wine fork branch **`zwift-wayland-touch`**
-(commit `0d90c2d`), based on `a898c65` (the tip of `zwift-radios-rebased`, which
+(commit `0d90c2d`), based on `a898c65` (the tip of `zwift-snap`, which
 already includes the axis-scroll → wheel change).
 
 - **Built and manually verified working** (2026-11-27): the snap built from this
   branch was installed and touch input drove the game as expected.
 - The contact-state reset in `wayland_touch.c` is deliberately field-by-field
   (not `memset`): the mutex must be preserved and `primary_id` must be `-1`.
-- Not yet pushed. Edge/CI clones `ndyer/wine` at `zwift-radios-rebased`
+- Not yet pushed. Edge/CI clones `ndyer/wine` at `zwift-snap`
   (`fetch-wine.sh`), so this branch is invisible to CI until it is pushed and
   lands on that branch (or `ZWIFT_WINE_REF` is overridden).
 

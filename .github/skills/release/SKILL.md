@@ -48,7 +48,7 @@ git -C /project status --porcelain          # must be empty (build artefacts are
 # SSH fetch is unreachable here; fetch the branch over HTTPS and compare against FETCH_HEAD
 git -C /project fetch https://github.com/ndyer/zwift-snap.git main
 git -C /project rev-parse HEAD FETCH_HEAD   # must match, or say so and stop
-git -C /project/wine-src fetch --depth=1 https://github.com/ndyer/wine.git zwift-radios-rebased
+git -C /project/wine-src fetch --depth=1 https://github.com/ndyer/wine.git zwift-snap
 git -C /project/wine-src rev-parse HEAD FETCH_HEAD  # must match
 ```
 

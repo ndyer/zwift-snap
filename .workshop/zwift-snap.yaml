@@ -67,7 +67,7 @@ actions:
     # single branch) and has no tags, and its origin is the SSH URL the workshop cannot
     # reach, so fetch the ref over HTTPS and check it out detached.
     #   workshop run -- wine-checkout wine-11.21-zwiftsnap-v0.18   a release's Wine tag
-    #   workshop run -- wine-checkout zwift-radios-rebased          the head of the branch
+    #   workshop run -- wine-checkout zwift-snap                    the head of the branch
     # Wine tags must start with wine-<version>- (see .kb/release-procedure.md): Wine reads
     # its own build version from `git describe`.
     ref="${1:-}"
