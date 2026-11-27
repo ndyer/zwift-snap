@@ -58,6 +58,21 @@ with `--devmode` and watch the logged violations with `snappy-debug`.
 Sound goes through the `audio-playback` interface (PulseAudio or PipeWire on the host). To
 debug audio run `WINEDEBUG=+pulse,+mmdevapi zwift`.
 
+### Bluetooth issues
+
+**Note:** Bluetooth smart trainers are experimental. A patched version of Wine is used that addresses
+some integration issues; however, this has only been tested with a limited selection of real
+hardware.
+
+If a Bluetooth device (heart-rate monitor, trainer, or power meter) is not being detected:
+
+- Ensure the `bluez` interface is connected: `sudo snap connect zwift:bluez`
+- Verify the device is discoverable and not paired to other applications (unpair it if necessary)
+- For connection-interval tuning on heart-rate sensors, the privileged `bluetooth-control` interface must be connected: `sudo snap connect zwift:bluetooth-control`
+- Enable Bluetooth debug tracing in the launcher's Settings dialog to see detailed Bluetooth driver logs (the logs are written to `~/snap/zwift/common/zwift.log`)
+- Check system logs for BlueZ errors: `journalctl -u snapd --follow`
+- If the steps above don't help, try pairing the device through the Zwift companion app; this may be required for some older devices
+
 ## Settings
 
 The launcher's user-facing options live in a settings file at
@@ -67,9 +82,6 @@ use the **Settings** button in the launcher window.
 ## Limitations
 
 - Only amd64 is supported.
-- Bluetooth smart trainers are experimental. A patched version of Wine is used that addresses
-  some integration issues; however, this has only been tested with a limited selection of real
-  hardware. If a device does not show up, you may be able to pair it through the Zwift companion app.
 
 ## Alternatives
 
