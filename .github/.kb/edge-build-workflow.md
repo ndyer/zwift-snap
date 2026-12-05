@@ -14,8 +14,9 @@ IMPORTANT: Read the `.kb/agents.md` file.
 `.github/workflows/edge-build.yml` runs daily at 03:17 UTC and on demand
 (`workflow_dispatch`, with a `force` input). On a GitHub-hosted `ubuntu-24.04`
 runner it launches the Workshop, builds the snap, runs the fast test suites inside
-it and publishes the result to the Store's `latest/edge` channel. `grade: devel`
-in `snap/snapcraft.yaml` is what makes `latest/edge` the only sensible target.
+it and publishes the result to the Store's `latest/edge` channel. `snap/snapcraft.yaml`
+carries `grade: stable`, so no channel is off limits; the daily build still targets
+`latest/edge`.
 
 Publishing uses the `SNAPCRAFT_STORE_CREDENTIALS` secret from the `latest/edge`
 GitHub environment: the contents of a `snapcraft export-login` file. Without it

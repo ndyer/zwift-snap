@@ -18,8 +18,8 @@
 #
 # Publishing needs SNAPCRAFT_STORE_CREDENTIALS in the latest/beta environment: the contents
 # of a `snapcraft export-login` file. When it is absent the Store upload is skipped with a
-# notice and the GitHub Release is still created. snapcraft.yaml has `grade: devel`, which
-# restricts releases to the edge and beta channels.
+# notice and the GitHub Release is still created. snapcraft.yaml has `grade: stable`, so
+# any channel is permitted; this workflow publishes to latest/beta.
 #
 # See .github/.kb/release-workflow.md and .kb/release-procedure.md.
 name: publish release

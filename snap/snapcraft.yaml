@@ -13,7 +13,7 @@ license: MIT OR Apache-2.0
 contact: https://github.com/ndyer/zwift-snap/issues
 website: https://github.com/ndyer/zwift-snap
 base: core26
-grade: devel
+grade: stable
 confinement: strict
 
 platforms:

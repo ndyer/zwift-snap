@@ -76,8 +76,9 @@ run.
   `SNAPCRAFT_STORE_CREDENTIALS` in the `latest/beta` environment: the contents of a
   `snapcraft export-login` file. Create the environment and add the secret once; it can be
   the same credential file the edge build uses in `latest/edge`. When the secret is absent
-  the upload is skipped with a notice and the Release is still created. `grade: devel` in
-  `snap/snapcraft.yaml` is what makes `latest/beta` the right channel.
+  the upload is skipped with a notice and the Release is still created. `snap/snapcraft.yaml`
+  carries `grade: stable`, so any channel is permitted; this workflow publishes to
+  `latest/beta`.
 - **GitHub Release**: `gh release create` from the notes file, or `gh release edit` when the
   Release already exists, so a re-dispatch refreshes the body instead of failing. The snap
   is attached with `gh release upload --clobber`, skipped with a notice when it is over
