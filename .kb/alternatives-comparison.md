@@ -27,7 +27,7 @@ IMPORTANT: Read the `.kb/agents.md` file.
 
   - https://github.com/netbrain/zwift
   - https://github.com/bpauli/zwift-bootstrap
-  - https://github.com/linuxundich/tretlager
+  - https://github.com/freiversum/tretlager
 
 - Confirm, for each, the current: packaging/distribution channel, implementation
   language, Wine strategy (bundled, system, built from source, patched), how game
@@ -49,10 +49,11 @@ IMPORTANT: Read the `.kb/agents.md` file.
   and skipping the Windows launcher. Uses system wine-staging, bridges BLE through
   BlueZ from the game's pairing screen, and supports ANT+ (via the USB stick's serial
   device).
-- **linuxundich/tretlager** — A Flatpak with a guided-setup assistant UI (PySide6 +
+- **freiversum/tretlager** — A Flatpak with a guided-setup assistant UI (PySide6 +
   Kirigami). Runs the official installer and handles .NET/WebView2 itself, signs in
   outside the launcher via Zwift's web page + desktop keyring, and ships a local BLE
-  sensor bridge speaking Wahoo's Direct Connect (DIRCON) protocol.
+  sensor bridge speaking Wahoo's Direct Connect (DIRCON) protocol. Maintained at
+  freiversum/tretlager (originally linuxundich/tretlager).
 - **This snap** — Strict-confinement snap on `core26`, amd64 only. Rust GTK4 launcher.
   Fetches the game from the Zwift CDN manifest (never the installer), builds Wine from
   the `ndyer/wine` fork with BLE support so the game talks to sensors directly, and

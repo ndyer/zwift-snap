@@ -102,7 +102,7 @@ There are several other ways to run Zwift on Linux. The table below is a snapsho
 of date — see [.kb/alternatives-comparison.md](.kb/alternatives-comparison.md) for how it is kept
 current.
 
-| | [netbrain/zwift](https://github.com/netbrain/zwift) | [bpauli/zwift-bootstrap](https://github.com/bpauli/zwift-bootstrap) | [linuxundich/tretlager](https://github.com/linuxundich/tretlager) | This snap |
+| | [netbrain/zwift](https://github.com/netbrain/zwift) | [bpauli/zwift-bootstrap](https://github.com/bpauli/zwift-bootstrap) | [freiversum/tretlager](https://github.com/freiversum/tretlager) | This snap |
 | --- | --- | --- | --- | --- |
 | Packaging | Docker/Podman image | Native (AUR, APT, DNF, .deb/.rpm) | Flatpak bundle | Snap (strict) |
 | Written in | Shell | Rust (CLI) | Python (PySide6/Kirigami) | Rust (GTK4 GUI) |
