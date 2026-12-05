@@ -50,6 +50,19 @@ Use the slot name printed by `snap interface serial-port` (snapd derives it from
 stick's USB model) in the **snap connect** command. The connection is remembered for the
 stick, but re-run the connect step after reinstalling the snap.
 
+The stick's device (`/dev/ttyUSB0`) is owned by `root:dialout` mode `0660`. The
+`serial-port` interface grants the snap access, but the Unix group bits still apply, so
+your user must be in the `dialout` group or the device cannot be opened (Zwift then
+reports no ANT+ dongle):
+
+```shell
+sudo usermod -aG dialout "$USER"
+# then log out and back in so the new group takes effect
+```
+
+Any ANT+ USB serial stick works: the launcher detects it and selects the device
+automatically, so no other configuration is needed.
+
 ## Troubleshooting
 
 The snap uses strict confinement. To debug confinement problems, install the local snap

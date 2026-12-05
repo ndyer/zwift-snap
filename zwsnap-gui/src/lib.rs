@@ -1,6 +1,7 @@
 //! Zwift snap launcher: GTK frontend, Wine lifecycle, and Rust-owned logging.
 
 pub mod accounts;
+pub mod ant;
 pub mod application;
 pub mod auth;
 pub mod bt_tuning;

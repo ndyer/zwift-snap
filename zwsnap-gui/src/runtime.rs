@@ -68,7 +68,12 @@ impl LauncherBackend for Runtime<'_> {
                 )));
             }
         }
-        install::make_user_dirs_private(self.install.wine_prefix, self.logger)
+        install::make_user_dirs_private(self.install.wine_prefix, self.logger)?;
+        // Report the ANT+ stick and its serial-port plug next to the Bluetooth
+        // plug the Settings dialog shows, so a missing stick or an unconnected
+        // plug is visible in zwift.log rather than only inside the game.
+        crate::ant::log_startup(self.logger);
+        Ok(())
     }
 
     fn installed(&mut self) -> io::Result<bool> {

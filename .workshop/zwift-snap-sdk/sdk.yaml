@@ -18,11 +18,9 @@ plugs:
   # subsystem, which is what the snap's libusb0.dll shim opens. custom-device never
   # auto-connects (security), so after launch/refresh run:
   #   workshop connect zwift-snap/zwift-snap-sdk:ant-radio :custom-device
-  # Narrowed to the Dynastream ANTUSB2 Stick (idVendor 0fcf, idProduct 1008) that the
-  # shim's usb_init pins by default. Ids are hex strings, no "0x" prefix, and are matched
-  # against the host's ID_VENDOR_ID / ID_MODEL_ID udev properties.
+  # No vendor/product filter: the launcher probes the tty devices for the ANT protocol,
+  # so any ANT+ stick works. This does expose every host tty to the workshop, which is
+  # acceptable for a dev environment and is the price of not pinning one chipset.
   ant-radio:
     interface: custom-device
     subsystem: tty
-    vendorid: "0fcf"
-    productid: "1008"

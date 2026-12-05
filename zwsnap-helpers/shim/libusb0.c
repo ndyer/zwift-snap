@@ -7,8 +7,10 @@
  * replies, so while the DLL has the stick open it refuses other opens of the
  * same device from ZwiftApp.exe (a hook on its CreateFileA/W imports).
  *
- * ANT_PORT sets the device: a Linux path (/dev/ttyUSB0) or a COM port (COM5).
- * The default is the first /dev/serial/by-id/usb-Dynastream_Innovations_* link.
+ * The launcher detects the stick and sets ZWIFT_ANT_DEVICE to the Linux device
+ * to open (/dev/ttyUSB0). When it is unset (a hand-started wine) a minimal
+ * fallback is used: the first /dev/serial/by-id link, else a single
+ * /dev/ttyUSB* or /dev/ttyACM*.
  *
  * SPDX-License-Identifier: MIT OR Apache-2.0
  * Derived from bpauli/zwift-bootstrap (shim/libusb0.c), same license. */
@@ -66,25 +68,42 @@ static struct usb_bus bus;
 static struct usb_device ant_stick;
 static struct usb_bus *busses;
 
+static int fallback_path(char *path, size_t size);
+
+/* The launcher sets ZWIFT_ANT_DEVICE to the Linux device path it selected; it
+ * is an internal contract, so anything else means no selection was made. */
 static int port_path(char *path, size_t size)
 {
     char name[MAX_PATH];
-    DWORD n = GetEnvironmentVariableA("ANT_PORT", name, sizeof name);
+    DWORD n = GetEnvironmentVariableA("ZWIFT_ANT_DEVICE", name, sizeof name);
 
-    if (n > 0 && n < sizeof name) {
-        if (name[0] == '/') {
-            for (char *c = name; *c; c++) if (*c == '/') *c = '\\';
-            return snprintf(path, size, "\\\\?\\unix%s", name) < (int)size;
-        }
-        if (name[0] == '\\') return snprintf(path, size, "%s", name) < (int)size;
-        return snprintf(path, size, "\\\\.\\%s", name) < (int)size;
+    if (n > 0 && n < sizeof name && name[0] == '/') {
+        for (char *c = name; *c; c++) if (*c == '/') *c = '\\';
+        return snprintf(path, size, "\\\\?\\unix%s", name) < (int)size;
     }
 
+    return fallback_path(path, size);
+}
+
+/* Hand-started wine (no launcher to set ZWIFT_ANT_DEVICE): pick the first
+ * /dev/serial/by-id link, else a single /dev/ttyUSB* or /dev/ttyACM*. */
+static int fallback_path(char *path, size_t size)
+{
     WIN32_FIND_DATAA found;
-    HANDLE find = FindFirstFileA("Z:\\dev\\serial\\by-id\\usb-Dynastream_Innovations_*", &found);
-    if (find == INVALID_HANDLE_VALUE) return 0;
-    FindClose(find);
-    return snprintf(path, size, "\\\\?\\unix\\dev\\serial\\by-id\\%s", found.cFileName) < (int)size;
+    HANDLE find = FindFirstFileA("Z:\\dev\\serial\\by-id\\*", &found);
+    if (find != INVALID_HANDLE_VALUE) {
+        FindClose(find);
+        return snprintf(path, size, "\\\\?\\unix\\dev\\serial\\by-id\\%s", found.cFileName) < (int)size;
+    }
+
+    static const char *patterns[] = { "Z:\\dev\\ttyUSB*", "Z:\\dev\\ttyACM*" };
+    for (int i = 0; i < 2; i++) {
+        find = FindFirstFileA(patterns[i], &found);
+        if (find == INVALID_HANDLE_VALUE) continue;
+        FindClose(find);
+        return snprintf(path, size, "\\\\?\\unix\\dev\\%s", found.cFileName) < (int)size;
+    }
+    return 0;
 }
 
 /* Identity of the open stick: Wine gives the inode of the tty as file index. */
@@ -269,7 +288,7 @@ int usb_reset(usb_dev_handle *h)
 int usb_get_string_simple(usb_dev_handle *h, int index, char *buf, size_t buflen)
 {
     (void)h;
-    static const char *strings[] = { NULL, "Dynastream Innovations", "ANT USBStick2", "123" };
+    static const char *strings[] = { NULL, "ANT+ USB Device", "ANT USB Stick", "123" };
     if (index < 1 || index > 3 || buflen == 0) return -USB_EIO;
     lstrcpynA(buf, strings[index], (int)buflen);
     return (int)strlen(buf);

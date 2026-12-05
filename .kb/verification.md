@@ -35,7 +35,10 @@ runnable end-to-end check here: hotplug slots need a real USB serial stick and t
 snapd's `experimental.hotplug` flag, neither of which the workshop provides. Verify it on a
 desktop host — `sudo snap set system experimental.hotplug=true`, plug in the stick, confirm a
 slot appears under `snap interface serial-port`, `sudo snap connect zwift:serial-port
-snapd:<slot>`, and that `/dev/ttyUSB0` opens from the game. It is implicit in the
+snapd:<slot>`, and that `/dev/ttyUSB0` opens from the game. The device is `root:dialout`
+mode `0660`, so the user must also be in `dialout` (`sudo usermod -aG dialout $USER`, then
+log out and back in) or every open fails with `EACCES` and Zwift reports no ANT+ dongle; the
+launcher now logs that as `ANT+ stick: … present but not openable`. It is implicit in the
 `serial-port` interface unit tests in snapd, not in this repo.
 
 ## Screensaver inhibitor

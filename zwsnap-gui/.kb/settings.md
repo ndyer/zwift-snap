@@ -69,7 +69,8 @@ default and the trace is verbose, so leave it off in normal use.
 `gui/settings.rs` builds the GTK dialog behind the window's Settings button. It edits a
 copy of the loaded settings and writes them back on **Save**; the file is read before GTK
 starts, so the dialog states that changes apply on the next launch. Alongside the editable
-fields it shows a read-only status block (the account token's presence, the `bluez` plug
-connection, and the graphics probe result) with a **Run graphics probe** button, and it
-offers the maintenance actions that reset the Wine prefix or delete the downloaded game
-data. It no longer contains the log view, which is now the window's own log toggle.
+fields it shows a read-only status block (the account token's presence, the `bluez` and
+`serial-port` plugs, the ANT+ stick, and the graphics probe result) with a **Run graphics
+probe** button, and it offers the maintenance actions that reset the Wine prefix or delete
+the downloaded game data. It no longer contains the log view, which is now the window's own
+log toggle. The ANT+ lines come from `crate::ant`; see `.kb/ant-detection.md`.

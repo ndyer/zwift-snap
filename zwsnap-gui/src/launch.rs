@@ -221,6 +221,21 @@ pub fn start(
     let directory = wine_directory(config, logger)?;
     ensure_launcher_shim(config.install_dir, config.launcher_shim)?;
     ensure_shim(config.install_dir, config.ant_shim, "libusb0.dll")?;
+    // Detect the ANT+ stick and hand the chosen device to the shim through the
+    // environment, which `libusb0.dll` reads when the game first uses ANT+. The
+    // probe opens and closes the tty before wine starts, so the game opens it
+    // fresh and there is no overlap in ownership.
+    let ant = crate::ant::detect_and_select();
+    // A warning means a stick is present but unusable (for example, not
+    // openable); report it in place of the selection, and do not claim a
+    // success the game cannot use.
+    if let Some(warning) = &ant.warning {
+        logger.warning(&format!("ANT+ stick: {warning}"));
+    } else if let Some(device) = &ant.device {
+        logger.info(&format!("ANT+ stick: selected {}", device.display()));
+    } else {
+        logger.debug("ANT+ stick: none selected; ANT+ will be unavailable");
+    }
     progress(95, "Starting Zwift");
     logger.info("Starting Zwift using wine");
     let mut game = wine(config);
@@ -233,6 +248,9 @@ pub fn start(
     ])
     .args(config.game_args)
     .args(&token_args);
+    if let Some(device) = &ant.device {
+        game.env(crate::ant::DEVICE_ENV, device);
+    }
     // The shim starts the game and waits for it, so wine start returns once the
     // shim is up; the game therefore has to be found through tasklist.
     let result = run_command(&mut game, logger, "Zwift")

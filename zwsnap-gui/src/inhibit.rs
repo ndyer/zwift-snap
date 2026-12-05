@@ -262,7 +262,6 @@ mod tests {
         };
         let inhibitor = ScreenInhibitor::acquire(&display, &fixture.logger);
         assert!(!inhibitor.is_active());
-        drop(inhibitor);
         let log = std::fs::read_to_string(fixture.dir.join("log")).unwrap_or_default();
         assert!(log.contains("Not inhibiting the screensaver"), "{log}");
     }

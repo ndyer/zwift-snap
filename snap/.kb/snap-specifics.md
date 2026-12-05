@@ -232,10 +232,10 @@ Reaching the device is only half of it: Zwift's ANT+ stack is `ANT_DLL.dll`, bui
 against the libusb-win32 0.1 API, which Wine has no driver for. The snap therefore
 ships `libusb0.dll` (see `zwsnap-helpers/.kb/windows-helpers.md`) that answers those
 `usb_*` calls over the stick's serial device and is copied next to `ZwiftApp.exe` at
-launch. It selects the device from `ANT_PORT` and defaults to
-`/dev/serial/by-id/usb-Dynastream_Innovations_*` ((see `shim/libusb0.c`)); set
-`ANT_PORT=/dev/ttyUSB0` to point it at a specific device when the stick is not
-Dynastream-manufactured.
+launch. The launcher detects the stick (enumerating `/dev/serial/by-id/*` and
+`/dev/ttyUSB*`/`/dev/ttyACM*`, then probing each with the ANT protocol) and passes the
+chosen device to the shim through the `ZWIFT_ANT_DEVICE` environment variable; see
+`zwsnap-gui/.kb/ant-detection.md`. Nothing is pinned to a particular stick's USB name.
 
 ## Screen inhibit
 

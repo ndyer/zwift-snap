@@ -26,6 +26,7 @@ IMPORTANT: Read the `.kb/agents.md` file.
 - [tests/.kb/inhibit-test.md](tests/.kb/inhibit-test.md) - The fake-session-service screensaver inhibitor test.
 - [tests/.kb/real-auth-token-helper.md](tests/.kb/real-auth-token-helper.md) - The manual real-authentication token helper.
 - [zwsnap-gui/.kb/accounts-picker.md](zwsnap-gui/.kb/accounts-picker.md) - The multi-account store and the rider picker.
+- [zwsnap-gui/.kb/ant-detection.md](zwsnap-gui/.kb/ant-detection.md) - How the launcher reports the ANT+ stick and its `serial-port` plug.
 - [zwsnap-gui/.kb/icons.md](zwsnap-gui/.kb/icons.md) - The bundled Tabler icon set and the icon-vs-text UI mode.
 - [zwsnap-gui/.kb/launcher-architecture.md](zwsnap-gui/.kb/launcher-architecture.md) - The launcher's runtime architecture.
 - [zwsnap-gui/.kb/launcher-development.md](zwsnap-gui/.kb/launcher-development.md) - Developing and testing the launcher.

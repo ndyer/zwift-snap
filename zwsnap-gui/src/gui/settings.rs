@@ -287,10 +287,12 @@ impl SettingsDialog {
             None => "unknown (not running inside the snap)",
         };
         let accounts = self.accounts_summary();
+        let ant = crate::ant::status().report();
         status.set_text(&format!(
             "Credential storage: {credentials}\n\
              Saved accounts: {accounts}\n\
              Bluetooth (bluez) plug: {bluez}\n\
+             {ant}\n\
              Settings file: {}\n\
              Wine prefix: {}",
             self.context.path.display(),

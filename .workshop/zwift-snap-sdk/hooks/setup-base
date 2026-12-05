@@ -55,6 +55,14 @@ done
 # an already-installed target and does nothing, so a refresh re-running this hook is safe.
 sudo -u workshop --login rustup target add x86_64-pc-windows-gnu
 
+# The ANT+ USB stick enumerates as a serial device (/dev/ttyUSB*, or /dev/ttyACM*)
+# owned by root:dialout mode 0660. The snap's serial-port interface only grants the
+# AppArmor/cgroup allowance; the Unix group bits still apply, so the workshop user must
+# be in dialout to open the device, or both the launcher's probe and the game fail with
+# EACCES and Zwift reports no ANT+ dongle. usermod is idempotent. Processes started
+# before this hook (a shell opened earlier) keep their old groups until restarted.
+usermod -aG dialout workshop
+
 # yarf needs process-control for its OCR; connect it if still disconnected.
 snap connections yarf 2>/dev/null \
     | awk '$2 == "yarf:process-control" && $3 == "-" { found=1 } END { exit !found }' \

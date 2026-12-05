@@ -32,8 +32,11 @@ project), which implements just those `usb_*` symbols and forwards them to the
 stick's Linux serial device (`/dev/ttyUSB0`), and also hooks `CreateFileA/W` on
 the executable so nothing can open the stick twice (Wine's `mountmgr` also
 surfaces it as a COM port, and Zwift's serial probe opens every COM port it
-sees). See `shim/libusb0.c` for `ANT_PORT` (device selection) and the
-baud/parity the stick expects.
+sees). The shim opens the device named by the `ZWIFT_ANT_DEVICE` environment
+variable, which the launcher sets after detecting the stick; when it is unset (a
+hand-started wine) the shim falls back to the first `/dev/serial/by-id` link or a
+single `/dev/ttyUSB*`/`/dev/ttyACM*`. See `shim/libusb0.c` for the baud/parity the
+stick expects.
 
 ## Cross-compilation and shipping
 

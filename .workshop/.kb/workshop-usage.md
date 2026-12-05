@@ -72,23 +72,37 @@ entries are required.
 ## ANT+ USB stick passthrough
 
 The `ant-radio` plug (in `.workshop/zwift-snap-sdk/sdk.yaml`) is a `custom-device`
-plug matching the `tty` kernel subsystem and narrowed to one USB identity
-(`vendorid "0fcf"`, `productid "1008"` = Dynastream ANTUSB2 Stick), so only that
+plug matching the `tty` kernel subsystem, with no vendor/product filter, so any ANT+
 stick — enumerating as `/dev/ttyUSB*` or `/dev/ttyACM*` — shows up inside the workshop
-for the snap's `libusb0.dll` shim to open. A different ANT+ stick (FTDI `0403`, Silabs
-`10c4`) won't match; widen or change the filter in `sdk.yaml` to support it.
-`custom-device` never auto-connects (security), so after `workshop launch` or an applied
-`workshop refresh` that added or changed the plug, wire it by hand:
+for the snap's `libusb0.dll` shim to open. The launcher probes the tty devices with the
+ANT protocol and picks the one that answers, so no stick-specific filter is needed; the
+cost is that every host tty is exposed to the workshop, which is acceptable for a dev
+environment. `custom-device` never auto-connects (security), so after `workshop launch`
+or an applied `workshop refresh` that added or changed the plug, wire it by hand:
 
     workshop connect zwift-snap/zwift-snap-sdk:ant-radio :custom-device
 
 While connected, matching hosts devices are hot-pluggable: a stick added or removed on
 the host appears/disappears inside the workshop. The workshop name is required here
 because this is a multi-workshop project. Confirm the device is visible with
-`ls -l /dev/tty*` inside the workshop, then drive the game's ANT+ stack through it
-(`ANT_PORT=/dev/ttyUSB0` for a non-Dynastream stick; see README.md). A manual
+`ls -l /dev/tty*` inside the workshop, then launch the game; the launcher detects the
+stick and hands the device to the shim (see README.md). A manual
 connection survives `workshop refresh` unless the plug's filter attributes change.
 `workshop restore` (or `workshop disconnect`) drops it.
+
+### Device permissions (`dialout`)
+
+The device is `root:dialout` mode `0660`. The plug grants the AppArmor/cgroup allowance
+but not the Unix group bits, so the workshop user must be in `dialout` to open it (both
+the launcher's probe and the game otherwise fail with `EACCES`, and Zwift reports no ANT+
+dongle). The SDK `setup-base` hook runs `usermod -aG dialout workshop` on every launch and
+refresh, which is idempotent and takes effect for newly started processes. A shell whose
+credentials predate the hook (one opened before the launch) keeps its old groups, so a
+game launched from it still fails; restart that shell (or reopen the workshop) to pick
+the membership up.
+
+(There is no usable udev-rule path here: systemd-udevd runs but does not execute `RUN`
+commands in this container.)
 
 ## ccache
 
