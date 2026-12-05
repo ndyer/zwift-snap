@@ -82,8 +82,9 @@ Reduction has three triggers, checked in this order each window:
 
 Near the end of the transfer a tail guard stops adapting once the remaining bytes are less
 than about two windows' payload, because too little is left to keep the pool busy. Each
-change is logged with its reason and the current rate in MB/s, and the workers' per-file
-ticks repeat the last measured rate so the GUI's progress bar keeps showing it.
+change is logged with its reason, the window's rate in MB/s, and the recent mean rate it is
+judged against, and the workers' per-file ticks repeat the last measured rate so the GUI's
+progress bar keeps showing it.
 
 Because a window's throughput depends on the sizes in flight, and `diff` returns the plan
 in manifest (path) order, which clusters similar-sized files together, `sync.rs` reorders

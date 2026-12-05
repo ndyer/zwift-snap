@@ -203,13 +203,18 @@ pub fn download(
                     controller.observe(&sample)
                 };
                 if decision.desired != before {
+                    // The recent mean is the steady rate a probe is judged against, so
+                    // it explains a probing or saturated change; `unknown` until the
+                    // first window fills the baseline.
+                    let mean = controller
+                        .recent
+                        .mean()
+                        .map_or_else(|| "unknown".to_owned(), crate::stats::rate);
                     logger.debug(&format!(
-                        "Download concurrency {before} -> {} ({}; {}) using {} bytes in {:.2}s",
+                        "Download concurrency {before} -> {} ({}; {}, mean {mean})",
                         decision.desired,
                         decision.reason.unwrap_or("adaptive"),
                         crate::stats::rate(rate),
-                        sample.bytes,
-                        elapsed
                     ));
                     peak.fetch_max(decision.desired, Ordering::Relaxed);
                     pool.set_desired(decision.desired);
@@ -270,7 +275,6 @@ impl WindowCounters {
         let ttfb_nanos = self.ttfb_nanos.swap(0, Ordering::Relaxed);
         Window {
             rate: bytes as f64 / elapsed,
-            bytes,
             ttfb: (ttfb_count > 0).then(|| Duration::from_nanos(ttfb_nanos / ttfb_count)),
             rate_limited: self.rate_limited.swap(0, Ordering::Relaxed) as u32,
             unavailable: self.unavailable.swap(0, Ordering::Relaxed) as u32,
@@ -304,8 +308,6 @@ impl TransferObserver for WindowCounters {
 struct Window {
     /// Throughput in bytes per second over the window's real elapsed time.
     rate: f64,
-    /// Raw bytes transferred, for the log line.
-    bytes: u64,
     /// Mean time-to-first-byte across the files that started in this window.
     ttfb: Option<Duration>,
     /// Files the server answered with HTTP 429.
@@ -1133,7 +1135,6 @@ mod tests {
     fn window(rate: f64) -> Window {
         Window {
             rate,
-            bytes: 0,
             ttfb: None,
             rate_limited: 0,
             unavailable: 0,
