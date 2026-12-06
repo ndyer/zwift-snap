@@ -19,9 +19,10 @@ cleanup() {
 trap cleanup EXIT
 
 cargo build --manifest-path "${root}/zwsnap-gui/Cargo.toml" --features gtk-ui
-mkdir -p "${stage}/suite" "${stage}/close-suite" "${stage}/runtime-suite" "${stage}/accounts-suite" "${stage}/out" "${runtime}/snap.yarf"
+mkdir -p "${stage}/suite" "${stage}/close-suite" "${stage}/settings-suite" "${stage}/runtime-suite" "${stage}/accounts-suite" "${stage}/out" "${runtime}/snap.yarf"
 cp "${root}/tests/gtk-preview/preview.robot" "${root}/tests/tools/yarf/yarf_ocr.py" "${root}/tests/tools/yarf/yarf_frames.py" "${stage}/suite/"
 cp "${root}/tests/gtk-preview/close.robot" "${root}/tests/tools/yarf/yarf_ocr.py" "${root}/tests/tools/yarf/yarf_frames.py" "${stage}/close-suite/"
+cp "${root}/tests/gtk-preview/settings.robot" "${root}/tests/tools/yarf/yarf_ocr.py" "${root}/tests/tools/yarf/yarf_frames.py" "${stage}/settings-suite/"
 cp "${root}/tests/gtk-preview/runtime.robot" "${root}/tests/tools/yarf/yarf_ocr.py" "${root}/tests/tools/yarf/yarf_frames.py" "${stage}/runtime-suite/"
 cp "${root}/tests/gtk-preview/accounts.robot" "${root}/tests/tools/yarf/yarf_ocr.py" "${root}/tests/tools/yarf/yarf_frames.py" "${stage}/accounts-suite/"
 cp "${root}/tests/tools/yarf/input.py" "${stage}/"
@@ -104,6 +105,24 @@ for mode in fullscreen 800x600; do
     wait "${gui_pid}" 2>/dev/null || true
     gui_pid=""
 done
+
+echo "Testing the Settings dialog opens and closes"
+mkdir -p "${stage}/out/settings" "${stage}/settings/settings"
+# Fullscreen, like the runtime stage: a windowed launcher is placed at an offset
+# by the compositor, so its top-right header controls (including Settings) fall off
+# the 1280x1024 output and the suite cannot click them.
+printf '{"display_mode":"fullscreen"}' > "${stage}/settings/settings/settings.json"
+SNAP="${stage}/settings/settings" SNAP_USER_COMMON="${stage}/settings/settings" \
+    "${root}/zwsnap-gui/target/debug/zwsnap-gui" --preview --text-ui \
+    > >(tee "${stage}/gui-settings.log") 2>&1 &
+gui_pid=$!
+yarf --platform Mir "${stage}/settings-suite" --outdir "${stage}/out/settings" \
+    2>&1 | tee "${stage}/yarf-settings.log"
+# The suite answers the failure decision last, so the launcher must still be up.
+kill -0 "${gui_pid}" 2>/dev/null || { echo "GTK preview exited unexpectedly" >&2; exit 1; }
+kill "${gui_pid}"
+wait "${gui_pid}" 2>/dev/null || true
+gui_pid=""
 
 echo "Testing the real GTK lifecycle against stub Wine"
 fixture="${stage}/runtime"

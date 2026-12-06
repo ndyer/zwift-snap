@@ -74,3 +74,14 @@ fields it shows a read-only status block (the account token's presence, the `blu
 probe** button, and it offers the maintenance actions that reset the Wine prefix or delete
 the downloaded game data. It no longer contains the log view, which is now the window's own
 log toggle. The ANT+ lines come from `crate::ant`; see `.kb/ant-detection.md`.
+
+The launcher builds the dialog **once** and keeps it for the whole session, presenting it
+again on every Settings click. Closing it must therefore only `set_visible(false)` it, never
+`close()` it: `window.close()` runs the default close-request handler, which destroys the
+window, and the next `present()` then re-shows a destroyed window — GTK warns "A window is
+shown after it has been destroyed", leaves it wedged on screen with a Close button that no
+longer works, and (because the dialog is modal) blocks the launcher behind it. The dialog
+installs its own `connect_close_request` that hides the window and returns
+`Propagation::Stop`, so the title-bar close button, Escape and the **Close** button all take
+the same hide path (`tests/gtk-preview/settings.robot` opens and closes it twice to catch a
+regression).

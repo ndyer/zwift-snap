@@ -327,10 +327,26 @@ impl SettingsDialog {
         purge_game: &gtk::Button,
         status: &gtk::Label,
     ) {
+        // The launcher builds this dialog once and keeps it for the whole session,
+        // presenting it again every time the Settings button is clicked. It must
+        // therefore be *hidden* on close, never destroyed: `window.close()` runs
+        // the default close-request handler, which destroys the window, and the
+        // next `present()` then re-shows a destroyed window — GTK warns "A window
+        // is shown after it has been destroyed" and leaves it wedged on screen,
+        // with its Close button no longer working (the modal dialog then blocks
+        // the launcher behind it).
+        let weak = Rc::downgrade(self);
+        self.window.connect_close_request(move |_| {
+            if let Some(dialog) = weak.upgrade() {
+                dialog.window.set_visible(false);
+            }
+            glib::Propagation::Stop
+        });
+
         let weak = Rc::downgrade(self);
         cancel.connect_clicked(move |_| {
             if let Some(dialog) = weak.upgrade() {
-                dialog.window.close();
+                dialog.window.set_visible(false);
             }
         });
 

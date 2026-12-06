@@ -29,7 +29,9 @@ workshop run build
 `gtk-preview` tests simulated install failure/retry, cancellation and both display
 modes, plus the real lifecycle against stub Wine: the update check that finds the
 stub CDN's version already installed, live logs, the mandatory login gate (nothing
-launches before it) and the cancellation cleanup. Its last stage seeds two
+launches before it) and the cancellation cleanup. It also opens and closes the
+Settings dialog twice, catching a reused dialog that is destroyed (rather than
+hidden) on close and so cannot be presented again. Its last stage seeds two
 remembered accounts and drives the picker: the cards render, one account is
 removed through the confirmation dialog, and playing the other actually starts
 the stub game with that account's token. Every stage runs the launcher with
